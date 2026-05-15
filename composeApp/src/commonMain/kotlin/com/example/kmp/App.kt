@@ -21,29 +21,20 @@ import kmp.composeapp.generated.resources.compose_multiplatform
 
 @Composable
 @Preview
-
 fun App() {
     MaterialTheme {
-        var showContent by remember { mutableStateOf(false) }
+        var location by remember { mutableStateOf("Europe/Paris") }
+        var timeAtLocation by remember { mutableStateOf("No location selected") }
+
         Column(
             modifier = Modifier
-                .background(MaterialTheme.colorScheme.primaryContainer)
                 .safeContentPadding()
                 .fillMaxSize(),
-            horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            Button(onClick = { showContent = !showContent }) {
-                Text("Click me!")
-            }
-            AnimatedVisibility(showContent) {
-                val greeting = remember { Greeting().greet() }
-                Column(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                ) {
-                    Image(painterResource(Res.drawable.compose_multiplatform), null)
-                    Text("Compose: $greeting")
-                }
+            Text(timeAtLocation)
+            TextField(value = location, onValueChange = { location = it })
+            Button(onClick = { timeAtLocation = "13:30" }) {
+                Text("Show Time At Location")
             }
         }
     }
