@@ -1,23 +1,31 @@
 package com.example.kmp
 
-import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.foundation.Image
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.safeContentPadding
 import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextField
 import androidx.compose.runtime.*
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
-import org.jetbrains.compose.resources.painterResource
+import kotlinx.datetime.*
+import kotlin.time.Clock
 
-import kmp.composeapp.generated.resources.Res
-import kmp.composeapp.generated.resources.compose_multiplatform
+fun currentTimeAt(location: String): String? {
+    fun LocalTime.formatted() = "${this.hour.toString().padStart(2, '0')}:${this.minute.toString().padStart(2, '0')}:${this.second.toString().padStart(2, '0')}"
+
+    return try {
+        val time = Clock.System.now()
+        val zone = TimeZone.of(location)
+        val localTime = time.toLocalDateTime(zone).time
+        "The time in $location is ${localTime.formatted()}"
+    } catch (_: IllegalTimeZoneException) {
+        null
+    }
+}
+
 
 @Composable
 @Preview
@@ -29,11 +37,11 @@ fun App() {
         Column(
             modifier = Modifier
                 .safeContentPadding()
-                .fillMaxSize(),
+                .fillMaxSize()
         ) {
             Text(timeAtLocation)
             TextField(value = location, onValueChange = { location = it })
-            Button(onClick = { timeAtLocation = "13:30" }) {
+            Button(onClick = { timeAtLocation = currentTimeAt(location) ?: "Invalid Location" }) {
                 Text("Show Time At Location")
             }
         }
